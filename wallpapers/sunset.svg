@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 2868" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g" cx=".3" cy=".25" r="1"><stop offset="0" stop-color="#fff2c9"/><stop offset=".25" stop-color="#ff8f70"/><stop offset=".58" stop-color="#8256ff"/><stop offset="1" stop-color="#0b0716"/></radialGradient>
+  </defs>
+  <rect width="1320" height="2868" fill="url(#g)"/>
+  <path d="M0 1760c220-130 430-80 650-245s420-440 670-430v1783H0z" fill="#05030c" opacity=".42"/>
+</svg>

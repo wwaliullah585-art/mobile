@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>iPhone 16 Pro Max Simulator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="boot" class="boot-screen">
+    <div class="apple-mark">i</div>
+    <div class="boot-bar"><span></span></div>
+  </div>
+
+  <main class="stage" aria-label="iPhone simulator">
+    <section id="phone" class="phone theme-dark wallpaper-aurora" data-font-scale="1">
+      <div class="hardware-button power"></div>
+      <div class="hardware-button volume-up"></div>
+      <div class="hardware-button volume-down"></div>
+
+      <div class="screen">
+        <div id="wallpaperLayer" class="wallpaper-layer"></div>
+        <div id="statusBar" class="status-bar">
+          <span id="statusTime">9:41</span>
+          <div class="status-icons">
+            <span id="signalBars" class="signal-bars"><i></i><i></i><i></i><i></i></span>
+            <i id="wifiIcon" data-lucide="wifi"></i>
+            <span id="batteryStatus" class="battery"><b></b></span>
+            <span id="batteryText">100%</span>
+          </div>
+        </div>
+        <button id="dynamicIsland" class="dynamic-island" type="button" aria-label="Dynamic Island">
+          <span id="islandPulse"></span>
+          <strong id="islandTitle">Ready</strong>
+          <small id="islandSub">Tap for notifications</small>
+        </button>
+
+        <section id="lockScreen" class="lock-screen active">
+          <div class="lock-glow"></div>
+          <div class="lock-content">
+            <button id="lockGlyph" class="lock-glyph" type="button" aria-label="Face ID"><i data-lucide="lock"></i></button>
+            <div id="lockTime" class="lock-time">9:41</div>
+            <div id="lockDate" class="lock-date">Thursday, June 18</div>
+          </div>
+          <div id="notificationPanel" class="notification-stack"></div>
+          <div class="lock-actions">
+            <button class="round-action" type="button" data-action="flashlight" aria-label="Flashlight"><i data-lucide="flashlight"></i></button>
+            <button class="round-action" type="button" data-open-app="camera" aria-label="Camera"><i data-lucide="camera"></i></button>
+          </div>
+          <div id="unlockHandle" class="home-indicator unlock-handle" tabindex="0">Swipe up to unlock</div>
+        </section>
+
+        <section id="homeScreen" class="home-screen" aria-label="Home screen">
+          <div class="home-top">
+            <button id="searchButton" class="search-pill" type="button"><i data-lucide="search"></i><span>Search</span></button>
+          </div>
+          <div id="pages" class="pages"></div>
+          <div id="pageDots" class="page-dots"></div>
+          <div id="dock" class="dock"></div>
+        </section>
+
+        <aside id="controlCenter" class="control-center" aria-label="Control Center">
+          <div class="cc-grabber"></div>
+          <div class="cc-grid">
+            <button class="cc-toggle active" data-toggle="wifi" type="button"><i data-lucide="wifi"></i><span>WiFi</span></button>
+            <button class="cc-toggle active" data-toggle="bluetooth" type="button"><i data-lucide="bluetooth"></i><span>Bluetooth</span></button>
+            <button class="cc-toggle" data-toggle="airplane" type="button"><i data-lucide="plane"></i><span>Airplane</span></button>
+            <button class="cc-toggle" data-toggle="flashlight" type="button"><i data-lucide="flashlight"></i><span>Flash</span></button>
+            <label class="slider-card brightness"><i data-lucide="sun"></i><input id="brightness" type="range" min="45" max="120" value="100"></label>
+            <label class="slider-card volume"><i data-lucide="volume-2"></i><input id="volume" type="range" min="0" max="100" value="65"></label>
+            <div class="cc-battery"><span>Battery</span><strong id="ccBattery">100%</strong></div>
+            <button id="themeQuickToggle" class="cc-mini" type="button"><i data-lucide="moon"></i><span>Theme</span></button>
+          </div>
+        </aside>
+
+        <aside id="notificationShade" class="notification-shade">
+          <div class="shade-header">
+            <strong>Notifications</strong>
+            <button id="clearNotifications" type="button">Clear</button>
+          </div>
+          <div id="shadeList"></div>
+        </aside>
+
+        <section id="appLayer" class="app-layer" aria-live="polite"></section>
+
+        <section id="spotlight" class="spotlight">
+          <div class="spotlight-card">
+            <div class="search-input"><i data-lucide="search"></i><input id="spotlightInput" type="search" placeholder="Search apps, notes, contacts"></div>
+            <div id="spotlightResults" class="spotlight-results"></div>
+          </div>
+        </section>
+
+        <div id="toastHost" class="toast-host"></div>
+        <div id="contextMenu" class="context-menu"></div>
+        <div id="cameraFlash" class="camera-flash"></div>
+        <div class="home-indicator system-home"></div>
+      </div>
+    </section>
+  </main>
+
+  <template id="appWindowTemplate">
+    <article class="app-window">
+      <header class="app-header">
+        <button class="icon-button app-back" type="button" aria-label="Back"><i data-lucide="chevron-left"></i></button>
+        <div class="app-title"></div>
+        <div class="app-actions"></div>
+      </header>
+      <div class="app-body"></div>
+    </article>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.475.0/dist/umd/lucide.min.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
